@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#12351f" />
+    <meta
+      name="description"
+      content="Hole In One Riches — a play-money golf slot for Shane Trahan. No real-money wagering."
+    />
+    <title>Hole In One Riches</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body>
+    <div id="app">
+      <div class="stage">
+        <header class="top">
+          <div class="title-row">
+            <h1>Hole In One Riches</h1>
+            <button id="sound" class="icon-btn sound" type="button" aria-label="Mute sound" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z" />
+                <path class="wave" fill="none" stroke="currentColor" stroke-width="2" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" />
+              </svg>
+            </button>
+          </div>
+          <div class="jackpots">
+            <article class="plaque grand">
+              <span class="pin"></span>
+              <span class="pname">GRAND</span>
+              <strong id="jp-grand">50,000</strong>
+            </article>
+            <article class="plaque major">
+              <span class="pin"></span>
+              <span class="pname">MAJOR</span>
+              <strong id="jp-major">5,000</strong>
+            </article>
+            <article class="plaque minor">
+              <span class="pin"></span>
+              <span class="pname">MINOR</span>
+              <strong id="jp-minor">2,500</strong>
+            </article>
+            <article class="plaque mini">
+              <span class="pin"></span>
+              <span class="pname">MINI</span>
+              <strong id="jp-mini">1,000</strong>
+            </article>
+          </div>
+        </header>
+
+        <div class="reel-slot">
+          <div id="frame" class="reel-frame">
+            <canvas id="reels" aria-label="Five reels, three rows"></canvas>
+            <div id="banner" class="banner hidden"></div>
+            <div id="respins" class="respins hidden">
+              <span>RESPINS</span>
+              <i></i><i></i><i></i>
+            </div>
+            <div id="reel-toast" class="reel-toast hidden"></div>
+          </div>
+        </div>
+
+        <footer class="controls">
+          <div class="panel credits">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="12" cy="20" rx="8" ry="5" fill="#e6b34a"/><ellipse cx="16" cy="16" rx="8" ry="5" fill="#f3d78a"/><ellipse cx="20" cy="12" rx="8" ry="5" fill="#fff1c2"/></svg>
+            <div>
+              <span>CREDITS</span>
+              <strong id="credits">25,000</strong>
+            </div>
+          </div>
+          <div class="panel bet">
+            <button id="bet-minus" type="button" aria-label="Lower bet">−</button>
+            <div>
+              <span>BET</span>
+              <strong id="bet">50</strong>
+            </div>
+            <button id="bet-plus" type="button" aria-label="Raise bet">+</button>
+          </div>
+          <button id="spin" class="spin" type="button" aria-label="Spin">
+            <svg class="wreath" viewBox="0 0 200 80" aria-hidden="true">
+              <g fill="#e8c15a">
+                <ellipse cx="38" cy="48" rx="10" ry="4" transform="rotate(-50 38 48)" />
+                <ellipse cx="48" cy="34" rx="10" ry="4" transform="rotate(-30 48 34)" />
+                <ellipse cx="62" cy="24" rx="10" ry="4" transform="rotate(-12 62 24)" />
+                <ellipse cx="78" cy="20" rx="10" ry="4" transform="rotate(8 78 20)" />
+                <ellipse cx="162" cy="48" rx="10" ry="4" transform="rotate(50 162 48)" />
+                <ellipse cx="152" cy="34" rx="10" ry="4" transform="rotate(30 152 34)" />
+                <ellipse cx="138" cy="24" rx="10" ry="4" transform="rotate(12 138 24)" />
+                <ellipse cx="122" cy="20" rx="10" ry="4" transform="rotate(-8 122 20)" />
+              </g>
+            </svg>
+            <span class="ball" aria-hidden="true"></span>
+            <span id="spin-label" class="spin-label">SPIN</span>
+          </button>
+          <div class="panel win">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#f0d48a" d="M8 6h16v6a8 8 0 0 1-16 0z"/><path fill="#e6b34a" d="M6 8h4v4a6 6 0 0 1-4-4zM26 8h-4v4a6 6 0 0 0 4-4z"/><path fill="#c8922a" d="M14 18h4v6h-4zM10 24h12v3H10z"/></svg>
+            <div>
+              <span>WIN</span>
+              <strong id="win">0</strong>
+            </div>
+          </div>
+          <button id="auto" class="icon-btn tall" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M19 12a7 7 0 1 1-2-4.9"/><path fill="currentColor" d="M19 4v5h-5z"/></svg>
+            <span id="auto-label">AUTO</span>
+          </button>
+          <button id="turbo" class="icon-btn tall" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+            <span>TURBO</span>
+          </button>
+          <button id="menu" class="icon-btn tall" type="button" aria-label="Paytable, stats, and credits">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 7h16v2H4zm0 4h16v2H4zm0 4h16v2H4z"/></svg>
+            <span>MENU</span>
+          </button>
+        </footer>
+      </div>
+
+      <div id="toast" class="toast hidden" role="status"></div>
+      <div id="celebrate" class="celebrate hidden">
+        <div class="cele-card">
+          <p id="cele-kicker">Nice shot</p>
+          <h2 id="cele-title">BIRDIE</h2>
+          <p id="cele-amount">0</p>
+        </div>
+      </div>
+      <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+        <div class="sheet">
+          <div class="sheet-head">
+            <h2 id="menu-title">Clubhouse</h2>
+            <button id="close-menu" type="button">Close</button>
+          </div>
+          <div id="menu-body"></div>
+        </div>
+      </div>
+      <canvas id="fx" aria-hidden="true"></canvas>
+      <p id="live" class="sr-only" aria-live="polite"></p>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
