@@ -1,0 +1,27 @@
+{
+  "name": "hole-in-one-riches",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Hole In One Riches — an original play-money golf slot for Shane “Shank” Trahan.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "sim": "tsx src/sim/simulate.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@fontsource/cinzel": "^5.2.5",
+    "@fontsource/oswald": "^5.2.5"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.3",
+    "typescript": "^5.9.2",
+    "vite": "^6.3.5",
+    "vitest": "^3.2.4"
+  }
+}
